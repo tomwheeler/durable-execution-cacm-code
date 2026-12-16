@@ -22,14 +22,12 @@ and the instructions for each mention using this command to start it:
 temporal server start-dev
 ```
 
-This starts a lightweight instance of the Temporal service backed by 
+This command uses the [Temporal CLI](https://docs.temporal.io/cli) to
+start a lightweight instance of the Temporal service backed by 
 an ephemeral in-memory database (SQLite). If this Temporal service is
 restarted, it will not remember any event history or workflow execution
-information from the previous session. 
-
-To make the information persist across sessions, which will allow you
-to restart the Temporal service without losing any data, use this 
-command instead:
+information from the previous session. To make the information persist
+across restarts without losing any data, use this command instead:
 
 
 ```command
