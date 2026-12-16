@@ -17,7 +17,7 @@ class PayrollWorkflow:
     async def run(self, account: str, pay_rate: int) -> None:
         self.pay_rate = pay_rate
         while self.is_employed:
-            amount = self.pay_rate  # deposit and total agree if rate changes
+            amount = self.pay_rate
             await workflow.execute_activity(deposit, args=[account, amount],
                 start_to_close_timeout=timedelta(seconds=30))
             self.cumulative_pay += amount
