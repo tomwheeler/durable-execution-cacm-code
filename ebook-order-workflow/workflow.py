@@ -20,7 +20,6 @@ class BookOrderWorkflow:
             workflow.logger.info(f"applying {discount}% discount")
             total -= round(total * discount / 100)
             workflow.logger.info(f"Final price is: {total}")
-
         payment = PaymentInput(order.order_number, order.payment_card_number,
                                "Order #" + order.order_number, total)
         conf = await workflow.execute_activity(charge_customer, payment,

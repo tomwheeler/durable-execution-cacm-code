@@ -12,7 +12,6 @@ class PayrollWorkflow:
         self.is_employed = True
         self.pay_rate = 0
         self.cumulative_pay = 0
-
     @workflow.run
     async def run(self, account: str, pay_rate: int) -> None:
         self.pay_rate = pay_rate
@@ -22,7 +21,6 @@ class PayrollWorkflow:
                 start_to_close_timeout=timedelta(seconds=30))
             self.cumulative_pay += amount
             await workflow.sleep(timedelta(days=14))
-
     @workflow.signal
     def end_employment(self): self.is_employed = False
     @workflow.signal
